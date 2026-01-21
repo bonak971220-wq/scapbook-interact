@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>SCRAPBOOK 1998 WORLD</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            /* 가상의 종이 질감 배경 */
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png'); 
+            margin: 0; padding: 0;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: hidden;
+            cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym49.cur'), auto;
+        }
+
+        #side-nav {
+            position: fixed; left: 0; top: 0; width: 140px; height: 100vh;
+            background: #ff007f; color: white; padding: 20px;
+            border-right: 5px double #00ffff; z-index: 100;
+        }
+
+        .nav-item {
+            margin-bottom: 15px; cursor: pointer; font-weight: bold;
+            border: 3px outset #ffb6c1; padding: 8px; text-align: center;
+            background: #ff007f; transition: 0.2s;
+        }
+        .nav-item:hover { background: #00ffff; color: #000; }
+
+        #main-content { margin-left: 180px; padding: 40px; position: relative; height: 2000px; }
+
+        .scrap-item {
+            position: absolute; background: white; padding: 15px;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+            border: 1px solid #ddd; cursor: move;
+            transition: transform 0.2s;
+        }
+        .scrap-item:hover { transform: scale(1.02) !important; z-index: 999 !important; }
+
+        /* 초기 배치 */
+        .photo-1 { top: 80px; left: 50px; transform: rotate(-4deg); width: 280px; }
+        .photo-2 { top: 150px; left: 400px; transform: rotate(5deg); width: 320px; }
+        .note-1 { top: 450px; left: 100px; background: #ffffa5; width: 220px; transform: rotate(-2deg); padding: 25px; border-radius: 2px; }
+
+        .playlist-box {
+            position: absolute; top: 60px; right: 80px; width: 260px;
+            background: #0000ff; color: #fff; padding: 20px;
+            border: 4px ridge #00ffff; border-radius: 0;
+        }
+
+        h1 { font-size: 3.5em; color: #ff007f; text-shadow: 3px 3px #00ffff; letter-spacing: -2px; }
+        
+        .marquee-zone {
+            background: #000; color: #0f0; padding: 8px;
+            position: fixed; bottom: 0; width: 100%; z-index: 1000;
+            font-size: 14px; border-top: 2px solid #0f0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="side-nav">
+        <div style="font-size: 14px; margin-bottom: 40px; border-bottom: 2px solid white;">SPICE STATION v1.0</div>
+        <div class="nav-item">HOME</div>
+        <div class="nav-item">PHOTOS</div>
+        <div class="nav-item">ZINE</div>
+        <div class="nav-item">CHAT</div>
+    </nav>
+
+    <div id="main-content">
+        <h1>Welcome to My Scrapbook!</h1>
+        
+        <div class="scrap-item photo-1">
+            <img src="https://picsum.photos/300/400" style="width:100%; filter: sepia(0.3);">
+            <p style="text-align:center; margin-top:10px;">OCTOBER VIBES 1998</p>
+        </div>
+
+        <div class="scrap-item photo-2">
+            <h2 style="color: #ff007f; font-size: 1.2em;">TOP NEWS!</h2>
+            <img src="https://picsum.photos/400/300" style="width:100%; margin: 10px 0;">
+            <p style="font-size: 0.9em;">여기에 당신의 일상을 오려 붙여보세요. 마우스로 위치를 옮길 수 있습니다.</p>
+        </div>
+
+        <div class="scrap-item note-1" style="font-family: 'Comic Sans MS', cursive;">
+            <b>MEMO:</b><br>
+            90년대 잡지 스타일은 "무질서함"이 핵심입니다! 요소를 마구 겹쳐보세요.
+        </div>
+
+        <div class="playlist-box">
+            <h3 style="margin:0 0 10px 0; border-bottom: 1px solid white;">💿 NOW PLAYING</h3>
+            <div style="font-size: 13px;">
+                1. Wannabe - Spice Girls<br>
+                2. Candy - H.O.T<br>
+                3. I'm Your Girl - S.E.S
+            </div>
+        </div>
+    </div>
+
+    <div class="marquee-zone">
+        <marquee scrollamount="10">WELCOME TO MY DIGITAL SCRAPBOOK WORLD... FEEL THE 90s VIBE... UPDATE COMPLETED: 2026-01-21...</marquee>
+    </div>
+
+    <script>
+        // 드래그 기능 구현
+        const items = document.querySelectorAll('.scrap-item, .playlist-box');
+        items.forEach(item => {
+            let isDragging = false;
+            let offset = { x: 0, y: 0 };
+
+            item.onmousedown = (e) => {
+                isDragging = true;
+                item.style.zIndex = 1000;
+                offset.x = e.clientX - item.offsetLeft;
+                offset.y = e.clientY - item.offsetTop;
+            };
+
+            document.onmousemove = (e) => {
+                if (!isDragging) return;
+                item.style.left = (e.clientX - offset.x) + 'px';
+                item.style.top = (e.clientY - offset.y) + 'px';
+            };
+
+            document.onmouseup = () => {
+                isDragging = false;
+                item.style.zIndex = 50;
+            };
+        });
+    </script>
+</body>
+</html>
